@@ -1,0 +1,71 @@
+:root {
+  --preloader-size: clamp(110px, 18vw, 200px);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body.loading {
+  overflow: hidden;
+}
+
+/* Preloader Overlay */
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.98);
+  z-index: 9999;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.preloader-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Preloader Box */
+.preloader-box {
+  width: var(--preloader-size);
+  height: var(--preloader-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Yeh sirf blank box hai, aap apni animation yahan lagayein */
+.preloader-anim {
+  width: 100%;
+  height: 100%;
+}
+
+/* Main Content */
+.main-content {
+  padding: 20px;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  :root {
+    --preloader-size: clamp(80px, 25vw, 150px);
+  }
+  .main-content h1 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --preloader-size: clamp(60px, 35vw, 120px);
+  }
+  .main-content h1 {
+    font-size: 1.2rem;
+  }
+}

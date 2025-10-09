@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    
+  <!-- =========================
+       HEADER
+  ========================== -->
+  <header class="header">
+    <div class="header-inner">
+      
+      <!-- Logo + Title -->
+      <div class="logo-area">
+        <!-- Add your logo inside img tag -->
+        <div class="logo-placeholder">
+          <img src="./img/logo_2-removebg-preview.png" alt="Logo">
+        </div>
+        <h1 class="site-title">DreamiArt</h1>
+      </div>
+
+      <!-- Navigation (Desktop) -->
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="#" class="nav-link">About</a></li>
+          <li><a href="#" class="nav-link">Service</a></li>
+          <li><a href="#" class="nav-link">Blog</a></li>
+          <li><a href="#" class="nav-link">Portfolio</a></li>
+          
+          <!-- Dropdown -->
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Collections <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="#" class="dropdown-item">Collection 1</a></li>
+              <li><a href="#" class="dropdown-item">Collection 2</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#" class="nav-link">Enrollment</a></li>
+        </ul>
+      </nav>
+
+      <!-- Contact Button & Hamburger -->
+      <div class="right-area">
+        <a href="#" class="contact-btn">Contact Us</a>
+        <button class="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================
+       MOBILE MENU
+  ========================== -->
+  <div class="mobile-panel">
+    <div class="mobile-panel-inner">
+      <button class="mobile-close">&times;</button>
+      <ul class="mobile-list">
+        <li><a href="../index.html" class="mobile-link">Home</a></li>
+        <li><a href="#" class="mobile-link">About</a></li>
+        <li><a href="#" class="mobile-link">Service</a></li>
+        <li><a href="#" class="mobile-link">Blog</a></li>
+        <li><a href="#" class="mobile-link">Portfolio</a></li>
+        <li>
+          <button class="mobile-coll-toggle">
+            Collections <span class="arrow">▼</span>
+          </button>
+          <div class="mobile-coll-menu">
+            <a href="#" class="mobile-coll-item">Collection 1</a>
+            <a href="#" class="mobile-coll-item">Collection 2</a>
+          </div>
+        </li>
+        <li><a href="#" class="mobile-link">Enrollment</a></li>
+      </ul>
+      <a href="#" class="contact-btn mobile-contact">Contact Us</a>
+    </div>
+  </div>
+
+<!-- Header complete -->
+
+    <!-- Floating Chat Button -->
+<div class="chat-widget">
+  <button class="chat-toggle" id="chatToggle" aria-label="Chat with us">
+    <i class="fas fa-comments"></i>
+  </button>
+
+  <!-- Chat Box -->
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      <span>Dreamiart Support</span>
+      <button class="chat-close" id="chatClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot">Hello Everyone! How can we help you?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Type your message..." />
+      <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Floating Chat Button End --> 
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =============== MAIN PAGE SECTIONS (NO HEADER / FOOTER) =============== -->
+<!-- 🌸 HERO SECTION -->
+<section id="hero">
+  <div class="hero-content">
+    <h1>Unleash Your <span>Creative Power</span></h1>
+    <p>Where imagination meets digital art — discover 2D & 3D masterpieces crafted with passion.</p>
+    <button class="explore-btn">Explore Gallery</button>
+  </div>
+  <canvas id="bg-animation"></canvas>
+</section>
+
+<!-- 🎨 ARTIST SECTION -->
+<section id="artist">
+  <div class="artist-container">
+    <img src="https://images.unsplash.com/photo-1614850523235-9f76f0b49b6e" alt="Artist">
+    <div class="artist-text">
+      <h2>About The Artist</h2>
+      <p>I’m a passionate digital artist bringing stories to life through 2D illustration and 3D modeling. My art is a mix of technology and imagination.</p>
+      <button class="learn-btn">Learn More</button>
+    </div>
+  </div>
+</section>
+
+<!-- 🖼️ GALLERY SECTION -->
+<section id="gallery">
+  <h2 class="section-title">Featured <span>Artworks</span></h2>
+  <div class="gallery-grid">
+    <div class="art-card">
+      <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92eee" alt="3D Sculpture">
+      <div class="overlay"><p>3D Abstract Design</p></div>
+    </div>
+    <div class="art-card">
+      <img src="https://images.unsplash.com/photo-1606312619960-9e3dc282b00c" alt="Painting">
+      <div class="overlay"><p>Digital Illustration</p></div>
+    </div>
+    <div class="art-card">
+      <img src="https://images.unsplash.com/photo-1614850523235-9f76f0b49b6e" alt="Concept">
+      <div class="overlay"><p>Concept Art</p></div>
+    </div>
+    <div class="art-card">
+      <img src="https://images.unsplash.com/photo-1614289371871-1dfdfb9f3940" alt="Render">
+      <div class="overlay"><p>3D Character Design</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 🧑‍🏫 COACH SECTION -->
+<section id="coach">
+  <h2 class="section-title">Our <span>Art Coaches</span></h2>
+  <div class="coach-grid">
+    <div class="coach-card">
+      <div class="coach-img">
+        <img src="https://images.unsplash.com/photo-1614289371871-1dfdfb9f3940" alt="Coach 1">
+      </div>
+      <div class="coach-info">
+        <h3>Alex Morgan</h3>
+        <p>3D Modeling Mentor | Blender, Maya Expert with 10+ years of professional experience guiding aspiring artists.</p>
+      </div>
+    </div>
+
+    <div class="coach-card">
+      <div class="coach-img">
+        <img src="https://images.unsplash.com/photo-1600181952330-0a2a02c9d32a" alt="Coach 2">
+      </div>
+      <div class="coach-info">
+        <h3>Sarah Khan</h3>
+        <p>2D Illustration Specialist | Focused on composition, color theory, and modern digital painting workflows.</p>
+      </div>
+    </div>
+
+    <div class="coach-card">
+      <div class="coach-img">
+        <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6" alt="Coach 3">
+      </div>
+      <div class="coach-info">
+        <h3>Daniel Lee</h3>
+        <p>Animation Coach | Storytelling and motion design enthusiast shaping the future of visual expression.</p>
+      </div>
+    </div>
+
+    <div class="coach-card">
+      <div class="coach-img">
+        <img src="https://images.unsplash.com/photo-1598387993441-c44c3a9a5e28" alt="Coach 4">
+      </div>
+      <div class="coach-info">
+        <h3>Emily Carter</h3>
+        <p>Concept Artist | Blends traditional techniques with digital craft to build unique visual worlds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 💬 TESTIMONIALS -->
+<section id="testimonials">
+  <h2 class="section-title">What <span>Clients Say</span></h2>
+  <div class="testimonials-container">
+    <div class="testimonial">
+      <p>"Absolutely stunning visuals! The 3D art blew my mind."</p>
+      <h4>– Sarah Lee</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Professional, creative, and truly talented artist!"</p>
+      <h4>– Mark Johnson</h4>
+    </div>
+    <div class="testimonial">
+      <p>"Every project feels alive with emotion and colors."</p>
+      <h4>– Emily Carter</h4>
+    </div>
+  </div>
+</section>
+
+<!-- 📩 CONTACT SECTION -->
+<section id="contact">
+  <h2>Let’s Create <span>Something Beautiful</span></h2>
+  <p>Get in touch for commissions, collaborations, or art mentorship.</p>
+  <form class="contact-form">
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Footer section start -->
+ <!-- 🌸 ULTRA PROFESSIONAL FOOTER -->
+<footer id="footer">
+  <div class="footer-overlay"></div>
+
+  <div class="footer-container">
+    <!-- ABOUT SECTION -->
+    <div class="footer-about">
+      <h2><span>Dreami</span> Art</h2>
+      <p>We craft beautiful, functional, and creative digital experiences. Explore design, art, and technology all in one place.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-contact">
+      <h3>Contact Info</h3>
+      <p><i class="fa-solid fa-location-dot"></i> Karachi, Pakistan</p>
+      <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fa-solid fa-envelope"></i> info@bilalstudio.com</p>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="footer-newsletter">
+      <h3>Join Newsletter</h3>
+      <form id="newsletterForm">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p id="subscribeMsg" class="subscribe-msg"></p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 <span>Dreami Art</span> | All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- Font Awesome -->
+
+
+<!-- footer section end  -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<script src="./script.js"></script>
+</body>
+</html>

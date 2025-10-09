@@ -1,0 +1,271 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #fff;
+    padding-top: 80px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: #000;
+    color: white;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100px;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.logo img {
+    width: 250px;
+}
+
+/* Navbar Desktop */
+.navbar ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.navbar ul li {
+    position: relative;
+    margin: 0 15px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 5px 0;
+    position: relative;
+    transition: 0.3s;
+}
+
+.navbar ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background: purple;
+    transition: all 0.3s ease;
+}
+
+.navbar ul li a:hover::after {
+    width: 100%;
+}
+
+.navbar ul li a.active::after {
+    width: 100%;
+}
+
+/* Arrow chhota */
+.arrow {
+    font-size: 10px;
+    margin-left: 5px;
+}
+
+/* Dropdown Animation */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    background: #111;
+    padding: 15px;
+    min-width: 220px;
+    border-radius: 5px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.5s ease;
+    pointer-events: none;
+}
+
+.dropdown-content.show {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.dropdown-content .column {
+    display: flex;
+    flex-direction: column;
+    margin: 0 15px;
+}
+
+.dropdown-content a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 0;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.dropdown-content a:hover {
+    color: white;
+    background: purple;
+
+}
+
+/* Buttons */
+.header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    background: purple;
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.btn:hover {
+    background: white;
+    color: purple;
+}
+
+.btn2 {
+    background: white;
+    color: black;
+}
+
+.btn2:hover {
+    background: purple;
+    color: white;
+}
+
+/* Hamburger Icon */
+.menu-toggle {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: white;
+}
+
+/* Overlay */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+}
+
+/* Mobile Menu */
+@media (max-width: 992px) {
+    .navbar ul {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -250px;
+        width: 250px;
+        height: 100%;
+        background: #000;
+        padding: 80px 80px;
+        text-align: left;
+        transition: right 0.4s ease;
+        z-index: 1001;
+    }
+
+    .navbar ul.show {
+        right: 0;
+    }
+
+    .navbar ul li {
+        margin: 15px 0 0 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .dropdown-content {
+        position: static;
+        display: none;
+        background: #111;
+        padding: 10px;
+        flex-direction: column;
+        box-shadow: none;
+        opacity: 1;
+        transform: none;
+        transition: none;
+        pointer-events: auto;
+    }
+
+    .dropdown-content.show {
+        display: flex;
+    }
+}
+
+/* Small screens: 480px tak */
+@media (max-width: 480px) {
+    .header {
+        padding: 10px 20px;
+    }
+
+    .logo img {
+        width: 90px;
+    }
+
+    .navbar ul {
+        width: 200px;
+        padding: 60px 15px;
+    }
+
+    .navbar ul li a {
+        font-size: 14px;
+    }
+
+    .btn, .btn2 {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+}
+
+/* Very small screens: 340px tak */
+@media (max-width: 340px) {
+    .header {
+        padding: 8px 15px;
+    }
+
+    .logo img {
+        width: 80px;
+    }
+
+    .navbar ul {
+        width: 180px;
+        padding: 50px 10px;
+    }
+
+    .navbar ul li a {
+        font-size: 13px;
+    }
+
+    .btn, .btn2 {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+}
+

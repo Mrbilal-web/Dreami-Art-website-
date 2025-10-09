@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamiArt Website</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Oswald:wght@200..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+  <header class="header">
+    <div class="header-inner">
+      
+      <!-- Logo + Title -->
+      <div class="logo-area">
+        <!-- Add your logo inside img tag -->
+        <div class="logo-placeholder">
+          <img src="./img/logo_2-removebg-preview.png" alt="Logo">
+        </div>
+        <h1 class="site-title">DreamiArt</h1>
+      </div>
+
+      <!-- Navigation (Desktop) -->
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link">Home</a></li>
+          <li><a href="./about/index.html" class="nav-link">About</a></li>
+          <li><a href="#" class="nav-link">Service</a></li>
+          <li><a href="#" class="nav-link">Blog</a></li>
+          <li><a href="#" class="nav-link">Portfolio</a></li>
+          
+          <!-- Dropdown -->
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Collections <span class="arrow">▼</span></a>
+            <ul class="dropdown-menu">
+              <li><a href="#" class="dropdown-item">Collection 1</a></li>
+              <li><a href="#" class="dropdown-item">Collection 2</a></li>
+            </ul>
+          </li>
+
+          <li><a href="#" class="nav-link">Enrollment</a></li>
+        </ul>
+      </nav>
+
+      <!-- Contact Button & Hamburger -->
+      <div class="right-area">
+        <a href="#" class="contact-btn">Contact Us</a>
+        <button class="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================
+       MOBILE MENU
+  ========================== -->
+  <div class="mobile-panel">
+    <div class="mobile-panel-inner">
+      <button class="mobile-close">&times;</button>
+      <ul class="mobile-list">
+        <li><a href="#" class="mobile-link">Home</a></li>
+        <li><a href="./about/index.html" class="mobile-link">About</a></li>
+        <li><a href="#" class="mobile-link">Service</a></li>
+        <li><a href="#" class="mobile-link">Blog</a></li>
+        <li><a href="#" class="mobile-link">Portfolio</a></li>
+        <li>
+          <button class="mobile-coll-toggle">
+            Collections <span class="arrow">▼</span>
+          </button>
+          <div class="mobile-coll-menu">
+            <a href="#" class="mobile-coll-item">Collection 1</a>
+            <a href="#" class="mobile-coll-item">Collection 2</a>
+          </div>
+        </li>
+        <li><a href="#" class="mobile-link">Enrollment</a></li>
+      </ul>
+      <a href="#" class="contact-btn mobile-contact">Contact Us</a>
+    </div>
+  </div>
+
+<!-- Header complete -->
+
+    <!-- Floating Chat Button -->
+<div class="chat-widget">
+  <button class="chat-toggle" id="chatToggle" aria-label="Chat with us">
+    <i class="fas fa-comments"></i>
+  </button>
+
+  <!-- Chat Box -->
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      <span>Dreamiart Support</span>
+      <button class="chat-close" id="chatClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot">Hello Everyone! How can we help you?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Type your message..." />
+      <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Floating Chat Button End --> 
+
+<!-- Hero section 1 -->
+
+<section class="hero-section">
+  <div class="hero-container">
+    <!-- Left Content -->
+    <div class="hero-left">
+      <h1 class="hero-title">
+        <span class="welcome-text">Welcome To</span>
+        <span class="animated-text" id="animatedText">Digital Art</span>
+      </h1>
+      <p class="hero-desc">
+        Digital art is artwork created with software designed for use with a computer or other forms of digital technology.
+        It can be drawings, paintings, videos, photography, or any other art form created electronically.
+        Advertisers, video game developers, and filmmakers often use digital art in their crafts.
+      </p>
+      <a href="#get-started" class="contact-btn">Get Started</a>
+    </div>
+
+    <!-- Right Image -->
+    <div class="hero-right">
+      <div class="image-box">
+        <img src="./img/banner.jpeg" alt="Digital Art Image" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Hero section complete -->
+
+<!-- Counter Section Start -->
+
+<section class="counter-section">
+  <div class="counter-container">
+    <div class="counter-box">
+      <h2 class="counter-number" data-target="250">0</h2>
+      <p class="counter-title">Projects</p>
+    </div>
+    <div class="counter-box">
+      <h2 class="counter-number" data-target="220">0</h2>
+      <p class="counter-title">Happy Clients</p>
+    </div>
+    <div class="counter-box">
+      <h2 class="counter-number" data-target="14">0</h2>
+      <p class="counter-title">Years Experience</p>
+    </div>
+    <div class="counter-box">
+      <h2 class="counter-number" data-target="25">0</h2>
+      <p class="counter-title">Awards Win</p>
+    </div>
+  </div>
+</section>
+
+<!-- Counter Section End -->
+
+<!-- About Section Start -->
+<section class="about-section">
+  <div class="about-heading">
+    <h1><span class="black">Welcome To</span> <span class="pink">About</span></h1>
+  </div>
+
+  <div class="about-content">
+    <div class="about-left">
+      <h2 class="about-title">Hi, I'm Bilal Shahzad</h2>
+      <p class="about-text">
+        Digital art is artwork created with software designed for use with a computer or other forms of digital technology. 
+        It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, 
+        video game developers, and filmmakers often use digital art in their crafts.
+      </p>
+      <a href="#" class="contact-btn">See More</a>
+    </div>
+
+    <div class="about-right">
+      <img src="./img/HERO SEC 2 IMG.png" alt="About Image" class="about-image">
+    </div>
+  </div>
+</section>
+
+<!-- About Section End -->
+
+<!-- service section start -->
+
+<section class="services-section">
+  <div class="services-heading">
+    <h2><span class="dark-white">Welcome To</span> <span class="pink">Our Services</span></h2>
+  </div>
+
+  <div class="services-container">
+    <!-- Left Side Image -->
+    <div class="services-image">
+      <img src="./img/service image.jpeg" alt="Showcase Image">
+    </div>
+
+    <!-- Right Side Services -->
+    <div class="services-content">
+      <div class="service-card" data-animate="left">
+        <i class="fas fa-gem"></i>
+        <h3>Logo Designs</h3>
+        <p>Custom logos that define your brand's identity with creativity.</p>
+        <button class="service-btn">See More</button>
+      </div>
+
+      <div class="service-card" data-animate="right">
+        <i class="fas fa-heart"></i>
+        <h3>Graphic Designs</h3>
+        <p>Beautiful graphics for your business promotions and branding.</p>
+        <button class="service-btn">See More</button>
+      </div>
+
+      <div class="service-card" data-animate="bottom">
+        <i class="fas fa-desktop"></i>
+        <h3>UI/UX Designs</h3>
+        <p>Seamless user experiences with modern interface designs.</p>
+        <button class="service-btn">See More</button>
+      </div>
+
+      <div class="service-card" data-animate="left">
+        <i class="fas fa-wrench"></i>
+        <h3>Mini Sites</h3>
+        <p>High-performing mini sites with clean UI and fast speed.</p>
+        <button class="service-btn">See More</button>
+      </div>
+
+      <div class="service-card" data-animate="right">
+        <i class="fas fa-id-card"></i>
+        <h3>Banner Ads</h3>
+        <p>Eye-catching banner ads that bring more visibility.</p>
+        <button class="service-btn">See More</button>
+      </div>
+
+      <div class="service-card" data-animate="bottom">
+        <i class="fas fa-coffee"></i>
+        <h3>Site Headers</h3>
+        <p>Unique header designs for professional websites.</p>
+        <button class="service-btn">See More</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- service section end -->
+
+<!-- Blog section start -->
+
+<section class="blog-section" id="blog-section">
+  <div class="blog-heading">
+    <h2 style="font-size: 70px;">Welcome To <span>Digital Art Blog</span></h2>
+    <p class="blog-intro">Explore the fascinating world of creativity through modern technology and artistic imagination.</p>
+  </div>
+
+  <div class="blog-tabs">
+    <button class="tab active" data-tab="1">Abstract</button>
+    <button class="tab" data-tab="2">Photography</button>
+    <button class="tab" data-tab="3">Illustrations</button>
+    <button class="tab" data-tab="4">3D Art</button>
+  </div>
+
+  <!-- Tab 1 Content -->
+  <div class="blog-content active" id="tab-1">
+    <div class="blog-grid">
+      <div class="blog-card">
+        <img src="./img/photo 1.jpeg" alt="Blog 1">
+        <h3 style="font-size: 25px; font-weight: bold;">Digital Abstract Art</h3>
+        <p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p>
+        <a href="#" class="btn">Explore More</a>
+      </div>
+      <div class="blog-card">
+        <img src="./img/phtoto 2.jpg" alt="Blog 2">
+        <h3 style="font-size: 25px; font-weight: bold;">Creative Abstract Lines</h3>
+        <p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p>
+        <a href="#" class="btn">Explore More</a>
+      </div>
+      <div class="blog-card">
+        <img src="./img/photo 3.jpg" alt="Blog 3">
+        <h3 style="font-size: 25px; font-weight: bold;">Geometric Wonders</h3>
+        <p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p>
+        <a href="#" class="btn">Explore More</a>
+      </div>
+      <div class="blog-card">
+        <img src="./img/photo 4.webp" alt="Blog 4">
+        <h3 style="font-size: 25px; font-weight: bold;">Colorful Dreams</h3>
+        <p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p>
+        <a href="#" class="btn">Explore More</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Same structure for Tab 2, 3, 4 -->
+  <div class="blog-content" id="tab-2">
+    <div class="blog-grid">
+      <div class="blog-card"><img src="https://via.placeholder.com/400x250"><h3 style="font-size: 25px; font-weight: bold;">Photography Blog 1</h3><p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p><a href="#" class="btn">Explore More</a></div>
+      <div class="blog-card"><img src="https://via.placeholder.com/400x250"><h3 style="font-size: 25px; font-weight: bold;">Photography Blog 2</h3><p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p><a href="#" class="btn">Explore More</a></div>
+      <div class="blog-card"><img src="https://via.placeholder.com/400x250"><h3 style="font-size: 25px; font-weight: bold;">Photography Blog 3</h3><p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p><a href="#" class="btn">Explore More</a></div>
+      <div class="blog-card"><img src="https://via.placeholder.com/400x250"><h3 style="font-size: 25px; font-weight: bold;">Photography Blog 4</h3><p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p><a href="#" class="btn">Explore More</a></div>
+    </div>
+  </div>
+
+  <!-- Tab 3 -->
+  <div class="blog-content" id="tab-3">
+    <div class="blog-grid">
+      <div class="blog-card"><img src="https://via.placeholder.com/400x250"><h3 style="font-size: 25px; font-weight: bold;">Illustrations Blog 1</h3><p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p><a href="#" class="btn">Explore More</a></div>
+      <div class="blog-card"><img src="https://via.placeholder.com/400x250"><h3 style="font-size: 25px; font-weight: bold;">Illustrations Blog 2</h3><p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p><a href="#" class="btn">Explore More</a></div>
+      <div class="blog-card"><img src="https://via.placeholder.com/400x250"><h3 style="font-size: 25px; font-weight: bold;">Illustrations Blog 3</h3><p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p><a href="#" class="btn">Explore More</a></div>
+      <div class="blog-card"><img src="https://via.placeholder.com/400x250"><h3 style="font-size: 25px; font-weight: bold;">Illustrations Blog 4</h3><p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p><a href="#" class="btn">Explore More</a></div>
+    </div>
+  </div>
+
+  <!-- Tab 4 -->
+  <div class="blog-content" id="tab-4">
+    <div class="blog-grid">
+      <div class="blog-card"><img src="https://via.placeholder.com/400x250"><h3 style="font-size: 25px; font-weight: bold;">3D Art Blog 1</h3><p style="font-weight: 900;" >Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p><a href="#" class="btn">Explore More</a></div>
+      <div class="blog-card"><img src="https://via.placeholder.com/400x250"><h3 style="font-size: 25px; font-weight: bold;">3D Art Blog 2</h3><p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p><a href="#" class="btn">Explore More</a></div>
+      <div class="blog-card"><img src="https://via.placeholder.com/400x250"><h3 style="font-size: 25px; font-weight: bold;">3D Art Blog 3</h3><p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p><a href="#" class="btn">Explore More</a></div>
+      <div class="blog-card"><img src="https://via.placeholder.com/400x250"><h3 style="font-size: 25px; font-weight: bold;">3D Art Blog 4</h3><p style="font-weight: 900;">Digital art is artwork created with software designed for use with a computer or other forms of digital technology. It can be drawings, paintings, videos, photography, or any other art form created electronically. Advertisers, video game developers, and filmmakers often use digital art in their crafts.</p><a href="#" class="btn">Explore More</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog section end -->
+
+<!-- Portfolio section start  -->
+
+<!-- Portfolio Section -->
+<section id="portfolio" class="portfolio-section">
+  <div class="container">
+    <div class="portfolio-header">
+      <h2 class="title">My Art <span style="color: #ff3b7e;">Portfolio</span> </h2>
+      <p class="subtitle">Showcasing My 2D & 3D Digital Creations</p>
+    </div>
+
+    <div class="portfolio-grid">
+      <article class="portfolio-item">
+        <figure class="item-card">
+          <img src="./img/por 1.webp" alt="Project 1">
+          <figcaption class="item-overlay">
+            <h3 class="item-title">2D Concept Art</h3>
+            <button class="view-btn" data-img="images/project1-large.jpg">View</button>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="portfolio-item">
+        <figure class="item-card">
+          <img src="./img/por 2.jpg" alt="Project 2">
+          <figcaption class="item-overlay">
+            <h3 class="item-title">3D Model Render</h3>
+            <button class="view-btn" data-img="images/project2-large.jpg">View</button>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article class="portfolio-item">
+        <figure class="item-card">
+          <img src="./img/por3.jpg" alt="Project 3">
+          <figcaption class="item-overlay">
+            <h3 class="item-title">Digital Illustration</h3>
+            <button class="view-btn" data-img="images/project3-large.jpg">View</button>
+          </figcaption>
+        </figure>
+      </article>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="portfolio-modal" class="portfolio-modal" aria-hidden="true">
+    <div class="modal-inner">
+      <button class="modal-close">&times;</button>
+      <img class="modal-image" src="" alt="Preview">
+    </div>
+  </div>
+</section>
+
+ <!-- portfolio section complete -->
+
+
+<!-- Enrollment Section Start -->
+<section id="enrollment">
+  <div class="enroll-container">
+    <h2 class="enroll-title">Enrollment Form</h2>
+    <p class="enroll-subtitle">Please fill in your details below</p>
+
+    <form id="enrollForm" class="enroll-form">
+      <div class="form-group">
+        <input type="text" id="firstName" placeholder="First Name" required>
+        <input type="text" id="lastName" placeholder="Last Name" required>
+      </div>
+
+      <div class="form-group">
+        <input type="text" id="country" placeholder="Country or Region" required>
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+      </div>
+
+      <div class="form-group">
+        <input type="email" id="email" placeholder="Email Address" required>
+      </div>
+
+      <div class="form-group">
+        <textarea id="message" placeholder="Your Message" rows="4"></textarea>
+      </div>
+
+      <!-- Image Upload One by One -->
+      <div class="form-group upload-box">
+        <label for="imageUpload" class="upload-label">📸 Upload Image</label>
+        <input type="file" id="imageUpload" accept="image/*">
+        <div id="previewContainer" class="preview-container"></div>
+        <p id="errorMsg" class="error-message"></p>
+      </div>
+
+      <button type="submit" class="enroll-btn">Done</button>
+      <p class="form-success" id="successMessage"></p>
+    </form>
+  </div>
+</section>
+<!-- Enrollment Section End -->
+
+
+ <!-- collection section start -->
+
+ <section id="collection">
+  <div class="collection-header">
+    <h1>Welcome To <span>Worker Collection</span></h1>
+    <p>Explore the finest digital art creations</p>
+  </div>
+  
+  <div class="collection-grid">
+    <div class="collection-item">
+      <img src="./img/por 1.webp" alt="Collection Image 1">
+      <div class="collection-overlay"></div>
+      <button class="collection-btn">View More</button>
+    </div>
+    <div class="collection-item">
+      <img src="./img/por 2.jpg" alt="Collection Image 2">
+      <div class="collection-overlay"></div>
+      <button class="collection-btn">View More</button>
+    </div>
+    <div class="collection-item">
+      <img src="./img/por3.jpg" alt="Collection Image 3">
+      <div class="collection-overlay"></div>
+      <button class="collection-btn">View More</button>
+    </div>
+    <div class="collection-item">
+      <img src="./img/por 5.jpg" alt="Collection Image 4">
+      <div class="collection-overlay"></div>
+      <button class="collection-btn">View More</button>
+    </div>
+    <div class="collection-item">
+      <img src="./img/por 1.webp" alt="Collection Image 5">
+      <div class="collection-overlay"></div>
+      <button class="collection-btn">View More</button>
+    </div>
+    <div class="collection-item">
+      <img src="./img/por 2.jpg" alt="Collection Image 6">
+      <div class="collection-overlay"></div>
+      <button class="collection-btn">View More</button>
+    </div>
+    <div class="collection-item">
+      <img src="./img/por3.jpg" alt="Collection Image 7">
+      <div class="collection-overlay"></div>
+      <button class="collection-btn">View More</button>
+    </div>
+    <div class="collection-item">
+      <img src="./img/por 5.jpg" alt="Collection Image 8">
+      <div class="collection-overlay"></div>
+      <button class="collection-btn">View More</button>
+    </div>
+  </div>
+</section>
+
+<!-- collection section complete -->
+
+
+
+
+
+
+
+<!-- 🌸 ULTRA PROFESSIONAL FOOTER -->
+<footer id="footer">
+  <div class="footer-overlay"></div>
+
+  <div class="footer-container">
+    <!-- ABOUT SECTION -->
+    <div class="footer-about">
+      <h2><span>Bilal’s</span> Studio</h2>
+      <p>We craft beautiful, functional, and creative digital experiences. Explore design, art, and technology all in one place.</p>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-contact">
+      <h3>Contact Info</h3>
+      <p><i class="fa-solid fa-location-dot"></i> Karachi, Pakistan</p>
+      <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fa-solid fa-envelope"></i> info@bilalstudio.com</p>
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="footer-newsletter">
+      <h3>Join Newsletter</h3>
+      <form id="newsletterForm">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p id="subscribeMsg" class="subscribe-msg"></p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 <span>Bilal’s Studio</span> | All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- Font Awesome -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script src="script.js"></script>
+</body>
+</html>
