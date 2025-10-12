@@ -1090,7 +1090,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 .services-heading .pink {
-  color: #ff6f91;
+  color: var(--pink);
 }
 
 .services-container {
@@ -1218,7 +1218,7 @@ a { text-decoration: none; color: inherit; }
 
 .service-card i {
   font-size: 38px;
-  color: #ff6f91;
+  color: var(--pink);
   margin-bottom: 20px;
 }
 
