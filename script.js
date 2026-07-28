@@ -1,7 +1,9 @@
+// Requires js/da-utils.js (daOnReady / daRequire / daWarn) to be loaded first.
+
 // ============================
 // Dropdown + Mobile Menu Logic
 // ============================
-document.addEventListener("DOMContentLoaded", () => {
+daOnReady("Navigation menu", () => {
   const dropdown = document.querySelector(".dropdown");
   const hamburger = document.querySelector(".hamburger");
   const mobilePanel = document.querySelector(".mobile-panel");
@@ -17,34 +19,32 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       dropdown.classList.toggle("open");
     });
+  } else {
+    daWarn("Desktop dropdown not found; hover menu disabled.");
   }
 
-  // Mobile menu open/close
-  hamburger.addEventListener("click", () => mobilePanel.classList.add("open"));
-  mobileClose.addEventListener("click", () => mobilePanel.classList.remove("open"));
+  if (daRequire({ hamburger, mobilePanel, mobileClose }, "Mobile menu")) {
+    hamburger.addEventListener("click", () => mobilePanel.classList.add("open"));
+    mobileClose.addEventListener("click", () => mobilePanel.classList.remove("open"));
 
-  // Click outside mobile menu closes it
-  document.addEventListener("click", e => {
-    if (!mobilePanel.contains(e.target) && !hamburger.contains(e.target)) {
-      mobilePanel.classList.remove("open");
-    }
-  });
+    // Click outside mobile menu closes it
+    document.addEventListener("click", e => {
+      if (!mobilePanel.contains(e.target) && !hamburger.contains(e.target)) {
+        mobilePanel.classList.remove("open");
+      }
+    });
+  }
 
   // Mobile collections dropdown
-  mobileCollToggle.addEventListener("click", () => {
-    mobileCollMenu.classList.toggle("open");
-  });
+  if (daRequire({ mobileCollToggle, mobileCollMenu }, "Mobile collections dropdown")) {
+    mobileCollToggle.addEventListener("click", () => {
+      mobileCollMenu.classList.toggle("open");
+    });
+  }
 });
 
 
 // header complete
-
-const chatToggle = document.getElementById("chatToggle");
-const chatBox = document.getElementById("chatBox");
-const chatClose = document.getElementById("chatClose");
-const sendMessage = document.getElementById("sendMessage");
-const chatInput = document.getElementById("chatInput");
-const chatMessages = document.getElementById("chatMessages");
 
 const supportEmail = "support@dreamiart.com"; // Aapka Email
 
@@ -57,25 +57,45 @@ const botReplies = {
   "services": "We provide 3D Art, Animation, Game Design, and Virtual Reality solutions."
 };
 
-// Open Chat
-chatToggle.addEventListener("click", () => {
-  chatBox.style.display = "flex";
-});
+daOnReady("Support chat", () => {
+  const chatToggle = document.getElementById("chatToggle");
+  const chatBox = document.getElementById("chatBox");
+  const chatClose = document.getElementById("chatClose");
+  const sendMessage = document.getElementById("sendMessage");
+  const chatInput = document.getElementById("chatInput");
+  const chatMessages = document.getElementById("chatMessages");
 
-// Close Chat
-chatClose.addEventListener("click", () => {
-  chatBox.style.display = "none";
-});
+  if (!daRequire({ chatToggle, chatBox, chatClose, sendMessage, chatInput, chatMessages }, "Support chat")) return;
 
-// Send Message
-sendMessage.addEventListener("click", () => {
-  const userText = chatInput.value.trim().toLowerCase();
-  if (userText !== "") {
+  // Add Message to Chat
+  const addMessage = (text, sender) => {
+    const msg = document.createElement("div");
+    msg.classList.add("message", sender);
+    msg.innerText = text;
+    chatMessages.appendChild(msg);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  };
+
+  // Open Chat
+  chatToggle.addEventListener("click", () => {
+    chatBox.style.display = "flex";
+  });
+
+  // Close Chat
+  chatClose.addEventListener("click", () => {
+    chatBox.style.display = "none";
+  });
+
+  // Send Message
+  sendMessage.addEventListener("click", () => {
+    const userText = chatInput.value.trim().toLowerCase();
+    if (userText === "") return;
+
     addMessage(userText, "user");
     chatInput.value = "";
 
     setTimeout(() => {
-      if (botReplies[userText]) {
+      if (Object.prototype.hasOwnProperty.call(botReplies, userText)) {
         // Known question → give predefined reply
         addMessage(botReplies[userText], "bot");
       } else {
@@ -83,69 +103,75 @@ sendMessage.addEventListener("click", () => {
         addMessage(`I am not sure about that. For more information, please contact us at: ${supportEmail}`, "bot");
       }
     }, 600);
-  }
+  });
 });
-
-// Add Message to Chat
-function addMessage(text, sender) {
-  const msg = document.createElement("div");
-  msg.classList.add("message", sender);
-  msg.innerText = text;
-  chatMessages.appendChild(msg);
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-}
 
 // Floting chat complete
 
 
 // Typing animation for DreamiArt
-const textElement = document.getElementById("animatedText");
-const text = "DreamiArt";
-let index = 0;
-let deleting = false;
+daOnReady("Typing animation", () => {
+  const textElement = document.getElementById("animatedText");
+  if (!daRequire({ animatedText: textElement }, "Typing animation")) return;
 
-function typeAnimation() {
-  if (!deleting) {
-    textElement.textContent = text.slice(0, index++);
-    if (index > text.length) {
-      deleting = true;
-      setTimeout(typeAnimation, 1200);
-      return;
-    }
-  } else {
-    textElement.textContent = text.slice(0, index--);
-    if (index < 0) {
-      deleting = false;
-      index = 0;
-    }
-  }
-  setTimeout(typeAnimation, deleting ? 100 : 200);
-}
+  const text = "DreamiArt";
+  let index = 0;
+  let deleting = false;
 
-typeAnimation();
+  const typeAnimation = () => {
+    if (!deleting) {
+      textElement.textContent = text.slice(0, index++);
+      if (index > text.length) {
+        deleting = true;
+        setTimeout(typeAnimation, 1200);
+        return;
+      }
+    } else {
+      textElement.textContent = text.slice(0, index--);
+      if (index < 0) {
+        deleting = false;
+        index = 0;
+      }
+    }
+    setTimeout(typeAnimation, deleting ? 100 : 200);
+  };
+
+  typeAnimation();
+});
 
 // Typing animation complete  
 
 
 // Counter Animation Logic with + Sign
 
-const counters = document.querySelectorAll(".counter-number");
+daOnReady("Counter animation", () => {
+  const counters = document.querySelectorAll(".counter-number");
+  if (!counters.length) {
+    daWarn("Counter animation skipped, no .counter-number elements found.");
+    return;
+  }
 
-counters.forEach(counter => {
-  const updateCount = () => {
-    const target = +counter.getAttribute("data-target");
-    const count = +counter.innerText.replace("+", "");
-    const speed = 50; // Animation speed
-
-    if (count < target) {
-      counter.innerText = count + Math.ceil((target - count) / 10);
-      setTimeout(updateCount, speed);
-    } else {
-      counter.innerText = target + "+"; // Add + sign at the end
+  counters.forEach(counter => {
+    const target = Number(counter.getAttribute("data-target"));
+    if (!Number.isFinite(target)) {
+      daWarn(`Counter skipped, invalid data-target: "${counter.getAttribute("data-target")}".`);
+      return;
     }
-  };
 
-  updateCount();
+    const updateCount = () => {
+      const count = Number(counter.innerText.replace("+", "")) || 0;
+      const speed = 50; // Animation speed
+
+      if (count < target) {
+        counter.innerText = count + Math.ceil((target - count) / 10);
+        setTimeout(updateCount, speed);
+      } else {
+        counter.innerText = target + "+"; // Add + sign at the end
+      }
+    };
+
+    updateCount();
+  });
 });
 
 
@@ -153,8 +179,18 @@ counters.forEach(counter => {
 
 // service section start
 
-document.addEventListener("DOMContentLoaded", () => {
+daOnReady("Service card animation", () => {
   const cards = document.querySelectorAll(".service-card");
+  if (!cards.length) {
+    daWarn("Service card animation skipped, no .service-card elements found.");
+    return;
+  }
+
+  // Without IntersectionObserver the cards would stay hidden at opacity 0.
+  if (typeof IntersectionObserver !== "function") {
+    daWarn("IntersectionObserver unavailable; service cards shown without animation.");
+    return;
+  }
 
   // Directions ka pattern
   const directions = ["left", "right", "bottom"]; 
@@ -194,45 +230,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // blog section start
 
-const tabs = document.querySelectorAll(".tab");
-const contents = document.querySelectorAll(".blog-content");
+daOnReady("Blog section", () => {
+  const tabs = document.querySelectorAll(".tab");
+  const contents = document.querySelectorAll(".blog-content");
+  const section = document.getElementById("blog-section");
 
-// Tab switching
-tabs.forEach(tab => {
-  tab.addEventListener("click", () => {
-    tabs.forEach(t => t.classList.remove("active"));
-    contents.forEach(c => c.classList.remove("active"));
-
-    tab.classList.add("active");
-    const activeContent = document.getElementById(`tab-${tab.dataset.tab}`);
-    activeContent.classList.add("active");
-
-    // Blog cards animation delay
-    const cards = activeContent.querySelectorAll(".blog-card");
+  const revealCards = cards => {
     cards.forEach((card, index) => {
       setTimeout(() => {
         card.classList.add("show");
       }, index * 200);
+    });
+  };
+
+  // Tab switching
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const activeContent = document.getElementById(`tab-${tab.dataset.tab}`);
+      if (!activeContent) {
+        daWarn(`Blog tab "${tab.dataset.tab}" has no matching #tab-${tab.dataset.tab} panel; ignoring click.`);
+        return;
+      }
+
+      tabs.forEach(t => t.classList.remove("active"));
+      contents.forEach(c => c.classList.remove("active"));
+
+      tab.classList.add("active");
+      activeContent.classList.add("active");
+
+      // Blog cards animation delay
+      revealCards(activeContent.querySelectorAll(".blog-card"));
     });
   });
-});
 
-// Scroll animation for section
-window.addEventListener("scroll", () => {
-  const section = document.getElementById("blog-section");
-  const position = section.getBoundingClientRect().top;
-  const screenPosition = window.innerHeight / 1.3;
+  // Scroll animation for section
+  if (!daRequire({ "blog-section": section }, "Blog scroll animation")) return;
 
-  if (position < screenPosition) {
-    section.classList.add("show");
-    // Animate default tab cards
-    const cards = section.querySelectorAll(".blog-content.active .blog-card");
-    cards.forEach((card, index) => {
-      setTimeout(() => {
-        card.classList.add("show");
-      }, index * 200);
-    });
-  }
+  const onScroll = () => {
+    const position = section.getBoundingClientRect().top;
+    const screenPosition = window.innerHeight / 1.3;
+
+    if (position < screenPosition) {
+      section.classList.add("show");
+      // Animate default tab cards
+      revealCards(section.querySelectorAll(".blog-content.active .blog-card"));
+    }
+  };
+
+  window.addEventListener("scroll", onScroll);
 });
 
 
@@ -240,22 +285,38 @@ window.addEventListener("scroll", () => {
 
 // <!-- Portfolio section start  -->
 
-document.addEventListener('DOMContentLoaded', () => {
+daOnReady('Portfolio modal', () => {
   const modal = document.getElementById('portfolio-modal');
-  const modalImg = modal.querySelector('.modal-image');
-  const closeBtn = modal.querySelector('.modal-close');
+  const modalImg = modal && modal.querySelector('.modal-image');
+  const closeBtn = modal && modal.querySelector('.modal-close');
+
+  if (!daRequire({ 'portfolio-modal': modal, '.modal-image': modalImg, '.modal-close': closeBtn }, 'Portfolio modal')) return;
 
   document.querySelectorAll('.view-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      modalImg.src = btn.getAttribute('data-img');
+      const src = btn.getAttribute('data-img');
+      if (!src) {
+        daWarn('Portfolio button has no data-img attribute; not opening modal.');
+        return;
+      }
+      modalImg.src = src;
       modal.classList.add('active');
     });
   });
 
+  modalImg.addEventListener('error', () => daWarn(`Portfolio image failed to load: ${modalImg.getAttribute('src')}`));
+
   closeBtn.addEventListener('click', () => modal.classList.remove('active'));
   modal.addEventListener('click', e => { if(e.target===modal) modal.classList.remove('active'); });
+});
 
-  // GSAP Scroll Animations
+// GSAP Scroll Animations (skipped when the GSAP bundle is not loaded)
+daOnReady('Portfolio GSAP animations', () => {
+  if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
+    daWarn('GSAP/ScrollTrigger not loaded; portfolio scroll animations skipped.');
+    return;
+  }
+
   gsap.registerPlugin(ScrollTrigger);
 
   gsap.from(".portfolio-header", {
@@ -275,76 +336,111 @@ document.addEventListener('DOMContentLoaded', () => {
 // collection section start
 
 // Fade-in animation for items
-const items = document.querySelectorAll('.collection-item');
-
-function fadeInItems() {
-  items.forEach(item => {
-    const rect = item.getBoundingClientRect();
-    if(rect.top < window.innerHeight - 100) {
-      item.classList.add('show');
-    }
-  });
-}
-
-window.addEventListener('scroll', fadeInItems);
-window.addEventListener('load', fadeInItems);
-
-
-
-const form = document.getElementById("enrollForm");
-const imageInput = document.getElementById("imageUpload");
-const previewContainer = document.getElementById("previewContainer");
-const successMessage = document.getElementById("successMessage");
-const errorMsg = document.getElementById("errorMsg");
-
-let uploadedImages = [];
-
-imageInput.addEventListener("change", function () {
-  const file = this.files[0];
-  errorMsg.textContent = "";
-
-  if (!file) return;
-
-  if (uploadedImages.length >= 3) {
-    errorMsg.textContent = "❌ You can upload only 3 images.";
-    this.value = "";
+daOnReady('Collection fade-in', () => {
+  const items = document.querySelectorAll('.collection-item');
+  if (!items.length) {
+    daWarn('Collection fade-in skipped, no .collection-item elements found.');
     return;
   }
 
-  const reader = new FileReader();
-  reader.onload = function (e) {
-    uploadedImages.push(file);
-
-    const img = document.createElement("img");
-    img.src = e.target.result;
-    img.style.animationDelay = `${uploadedImages.length * 0.1}s`;
-    previewContainer.appendChild(img);
+  const fadeInItems = () => {
+    items.forEach(item => {
+      const rect = item.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 100) {
+        item.classList.add('show');
+      }
+    });
   };
-  reader.readAsDataURL(file);
 
-  this.value = "";
+  window.addEventListener('scroll', fadeInItems);
+  window.addEventListener('load', fadeInItems);
+  fadeInItems();
 });
 
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
-  errorMsg.textContent = "";
-  successMessage.style.display = "none";
 
-  if (uploadedImages.length !== 3) {
-    errorMsg.textContent = "❌ Please upload exactly 3 images before submitting.";
-    return;
-  }
 
-  successMessage.textContent = "✅ Form submitted successfully!";
-  successMessage.style.display = "block";
+daOnReady("Enrolment form", () => {
+  const form = document.getElementById("enrollForm");
+  const imageInput = document.getElementById("imageUpload");
+  const previewContainer = document.getElementById("previewContainer");
+  const successMessage = document.getElementById("successMessage");
+  const errorMsg = document.getElementById("errorMsg");
 
-  uploadedImages = [];
-  previewContainer.innerHTML = "";
-  form.reset();
+  if (!daRequire({ enrollForm: form, imageUpload: imageInput, previewContainer, successMessage, errorMsg }, "Enrolment form")) return;
 
-  setTimeout(() => {
+  let uploadedImages = [];
+
+  imageInput.addEventListener("change", function () {
+    const file = this.files[0];
+    errorMsg.textContent = "";
+
+    if (!file) return;
+
+    if (uploadedImages.length >= 3) {
+      errorMsg.textContent = "❌ You can upload only 3 images.";
+      this.value = "";
+      return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+      errorMsg.textContent = "❌ Only image files can be uploaded.";
+      this.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+      uploadedImages.push(file);
+
+      const img = document.createElement("img");
+      img.src = e.target.result;
+      img.alt = file.name;
+      img.style.animationDelay = `${uploadedImages.length * 0.1}s`;
+      previewContainer.appendChild(img);
+    };
+
+    // A failed/aborted read used to leave the user with no preview and no message.
+    reader.onerror = function () {
+      daWarn(`Could not read "${file.name}".`, reader.error);
+      errorMsg.textContent = `❌ Could not read "${file.name}". Please try another image.`;
+    };
+
+    reader.onabort = function () {
+      errorMsg.textContent = `❌ Upload of "${file.name}" was cancelled.`;
+    };
+
+    try {
+      reader.readAsDataURL(file);
+    } catch (error) {
+      daWarn(`Could not start reading "${file.name}".`, error);
+      errorMsg.textContent = `❌ Could not read "${file.name}". Please try another image.`;
+    }
+
+    this.value = "";
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    errorMsg.textContent = "";
     successMessage.style.display = "none";
-  }, 4000);
+
+    if (uploadedImages.length !== 3) {
+      errorMsg.textContent = "❌ Please upload exactly 3 images before submitting.";
+      return;
+    }
+
+    successMessage.textContent = "✅ Form submitted successfully!";
+    successMessage.style.display = "block";
+
+    uploadedImages = [];
+    previewContainer.innerHTML = "";
+    form.reset();
+
+    setTimeout(() => {
+      successMessage.style.display = "none";
+    }, 4000);
+  });
 });
 
 
@@ -352,20 +448,24 @@ form.addEventListener("submit", function (e) {
 
 
 // Newsletter Message Animation
-const formNews = document.getElementById("newsletterForm");
-const msg = document.getElementById("subscribeMsg");
+daOnReady("Newsletter form", () => {
+  const formNews = document.getElementById("newsletterForm");
+  const msg = document.getElementById("subscribeMsg");
 
-formNews.addEventListener("submit", (e) => {
-  e.preventDefault();
-  msg.textContent = "✅ Subscribed Successfully!";
-  msg.style.display = "block";
-  msg.style.animation = "fadeIn 0.8s ease";
+  if (!daRequire({ newsletterForm: formNews, subscribeMsg: msg }, "Newsletter form")) return;
 
-  setTimeout(() => {
-    msg.style.display = "none";
-  }, 4000);
+  formNews.addEventListener("submit", (e) => {
+    e.preventDefault();
+    msg.textContent = "✅ Subscribed Successfully!";
+    msg.style.display = "block";
+    msg.style.animation = "fadeIn 0.8s ease";
 
-  formNews.reset();
+    setTimeout(() => {
+      msg.style.display = "none";
+    }, 4000);
+
+    formNews.reset();
+  });
 });
 
 // Fade animation
