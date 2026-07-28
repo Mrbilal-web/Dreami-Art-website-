@@ -1,0 +1,14 @@
+{
+  "name": "dreami-art-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DreamiArt static website",
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  }
+}
