@@ -1,0 +1,27 @@
+/* ===============================
+   1. Fonts & Variables
+================================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+:root {
+  --black: #000;
+  --white: #fff;
+  --pink: #ff1493;
+  --shadow: 0 6px 20px rgba(255, 20, 147, 0.15);
+  --transition: 0.3s ease;
+}
+
+/* ===============================
+   2. Base Reset
+================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
